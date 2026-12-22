@@ -9,7 +9,7 @@
 
 ### [](#beans-introduction)1.1. Spring IoC容器和bean的介绍
 
-本章介绍Spring框架中控制反转 [Inversion of Control](https://github.com/DocsHome/spring-docs/blob/master/pages/overview/overview.md#background-ioc) 的实现. IOC与大家熟知的依赖注入同理，. 这是一个通过依赖注入对象的过程 也就是说，它们所使用的对象，是通过构造函数参数，工厂方法的参数或这是从工厂方法的构造函数或返回值的对象实例设置的属性，然后容器在创建bean时注入这些需要的依赖。 这个过程相对普通创建对象的过程是反向的（因此称之为IoC），bean本身通过直接构造类来控制依赖关系的实例化或位置，或提供诸如服务定位器模式之类的机制。
+本章介绍Spring框架中控制反转 [Inversion of Control](https://github.com/DocsHome/spring-docs/blob/master/pages/overview/overview.md#background-ioc) 的实现. IOC与大家熟知的依赖注入同理，指的是对象仅通过构造函数参数、工厂方法的参数或在对象实例构造以后或从工厂方法返回以后，在对象实例上设置的属性来定义它们的依赖关系（即它们使用的其他对象). 然后容器在创建bean时注入这些需要的依赖。 这个过程基本上是bean本身的逆过程（因此称为IOC），通过使用类的直接构造或服务定位器模式等机制来控制其依赖项的实例化或位置。
 
 `org.springframework.beans` 和 `org.springframework.context` 是实现Spring IOC容器框架的基础. [`BeanFactory`](https://docs.spring.io/spring-framework/docs/5.1.3.BUILD-SNAPSHOT/javadoc-api/org/springframework/beans/factory/BeanFactory.html) 接口提供了一种更先进的配置机制来管理任意类型的对象. [`ApplicationContext`](https://docs.spring.io/spring-framework/docs/5.1.3.BUILD-SNAPSHOT/javadoc-api/org/springframework/context/ApplicationContext.html) 是`BeanFactory`的子接口. 他提供了:
 
@@ -3937,7 +3937,7 @@ Table 6. Spring的组件模型元素 vs JSR-330 变量
 
 Spring新的基于Java配置的核心内容是`@Configuration`注解的类和`@Bean`注解的方法。
 
-`@Bean`注解用于表明方法的实例化，、配置和初始化都是由Spring IoC容器管理的新对象，对于那些熟悉Spring的`<beans/>`XML配置的人来说， `@Bean`注解扮演的角色与`<beans/>`元素相同。开发者可以在任意的Spring `@Component`中使用`@Bean`注解方法 ，但大多数情况下，`@Bean`是配合`@Configuration`使用的。
+`@Bean`注解用于表明方法的实例化，、配置和初始化都是由Spring IoC容器管理的新对象，对于那些熟悉Spring的`<beans/>`XML配置的人来说， `@Bean`注解扮演的角色与`<bean />`元素相同。开发者可以在任意的Spring `@Component`中使用`@Bean`注解方法 ，但大多数情况下，`@Bean`是配合`@Configuration`使用的。
 
 使用`@Configuration`注解类时，这个类的目的就是作为bean定义的地方。此外，`@Configuration`类允许通过调用同一个类中的其他`@Bean`方法来定义bean间依赖关系。 最简单的`@Configuration`类如下所示：
 
@@ -4927,7 +4927,7 @@ public DataSource dataSource() throws Exception {
 }
 ```
 
-问题是如何根据当前环境在使用这两种变体之间切换。随着时间的推移，Spring用户已经设计了许多方法来完成这项工作，通常依赖于系统环境变量和包含`${placeholder}`标记的XML`<import/>`语句的组合， 这些标记根据值解析为正确的配置文件路径一个环境变量。 Bean定义profiles是核心容器功能，可为此问题提供解决方案。
+问题是如何根据当前环境在使用这两种变体之间切换。随着时间的推移，Spring 用户已经设计了许多方法来完成这项工作，通常依赖于系统环境变量和包含`${placeholder}`标记的XML`<import/>`语句的组合， 这些标记根据值解析为正确的配置文件路径一个环境变量。 Bean 定义 profiles 是核心容器功能，可为此问题提供解决方案。
 
 概括一下上面的场景，环境决定bean定义,最后发现,我们需要在某些上下文环境中使用某些bean,在其他环境中则不用这些bean.或者说, 在场景A中注册一组bean定义,而在场景B中注册另外一组。先看看如何通过修改配置来完成此需求：
 
